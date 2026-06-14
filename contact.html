@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="email=no">
+    <title>Contact Us | ifree design</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Bowlby+One&family=Poiret+One&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Pretendard Web Font -->
+    <link rel="stylesheet" href="./Pretendard-1.3.9 (1)/web/static/pretendard.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==========================================================================
+           Contact Us 전용 다크 테마 커스텀 스타일 (about.html 레이아웃 100% 반영)
+           ========================================================================== */
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            /* 기존 미세 격자 패턴 유지하되 어둡게 조정 */
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 0),
+                radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 0);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            font-family: 'Outfit', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        .workspace-wrapper {
+            padding: 0;
+            width: 100%;
+            display: block;
+            padding-top: 140px;
+            /* 고정 헤더 영역 고려 */
+        }
+
+        /* 헤더 영역 */
+        .subpage-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: calc(100vw - 100%);
+            padding: 30px 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(11, 11, 11, 0.8), transparent);
+            backdrop-filter: blur(5px);
+        }
+
+        .header-inner,
+        .footer-inner {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .header-inner {
+            align-items: center;
+        }
+
+        .logo-link img {
+            height: 30px;
+            width: auto;
+        }
+
+        .contact-btn {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .contact-btn:hover {
+            color: #ff453a;
+        }
+
+        .contact-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ff453a;
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-btn:hover::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        .brand-slogan {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            text-align: right;
+            line-height: 1.35;
+            letter-spacing: 0px;
+        }
+
+        .brand-slogan span {
+            display: block;
+        }
+
+        .brand-slogan span:last-child {
+            opacity: 0.5;
+        }
+
+        /* 공통 섹션 배치 */
+        .contact-section {
+            padding: 100px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .contact-section-inner {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        /* 1. Contact Info Section */
+        .info-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 18px 30px;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .info-item:hover {
+            border-color: #ff453a;
+            background-color: rgba(255, 69, 58, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .info-item .icon {
+            width: 20px;
+            height: 20px;
+            fill: #ff453a;
+        }
+
+        .info-item span {
+            font-size: 16px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 0.2px;
+        }
+
+        /* 2. Address Section */
+        .map-wrapper {
+            width: 100%;
+            border-radius: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            background-color: #121212;
+        }
+
+        .map-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .address-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .address-col {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0;
+            padding: 24px 30px;
+            transition: all 0.3s ease;
+        }
+
+        .address-col:hover {
+            border-color: #ff453a;
+            background-color: rgba(255, 69, 58, 0.02);
+        }
+
+        .address-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ff453a;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .address-col p {
+            font-size: 13px;
+            color: #aaaaaa;
+            line-height: 1.8;
+            margin: 0;
+            word-break: keep-all;
+        }
+
+        /* 3. Progress Section */
+        .progress-timeline {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .timeline-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .timeline-row.second-row {
+            width: 75%;
+            margin: 0 auto;
+            padding-top: 20px;
+            justify-content: space-between;
+        }
+
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 180px;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .timeline-connector {
+            flex-grow: 1;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .connector-line {
+            width: 100%;
+            height: 1px;
+            border-top: 1px dotted rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .connector-line::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -3px;
+            width: 6px;
+            height: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+            transform: rotate(45deg);
+        }
+
+        /* Left-facing connector arrow */
+        .connector-line.left-arrow::after {
+            left: 0;
+            right: auto;
+            transform: rotate(-135deg);
+        }
+
+        .step-num {
+            font-size: 12px;
+            color: #ff453a;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .step-dot-wrapper {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ff453a;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 69, 58, 0.6);
+        }
+
+        .step-content h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            word-break: keep-all;
+        }
+
+        .step-content p {
+            font-size: 11px;
+            color: #888888;
+            line-height: 1.5;
+            word-break: keep-all;
+        }
+
+        .timeline-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0.15) 80%, transparent);
+            margin: 20px 0;
+        }
+
+        .progress-caption {
+            font-size: 11px;
+            color: #555555;
+            text-align: center;
+            margin-top: 40px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Progress sequential animations */
+        .progress-section.is-visible .timeline-row:not(.second-row)> :nth-child(1) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
+        }
+
+        .progress-section.is-visible .timeline-row:not(.second-row)> :nth-child(2) {
+            opacity: 1;
+            transition-delay: 0.3s;
+        }
+
+        .progress-section.is-visible .timeline-row:not(.second-row)> :nth-child(3) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.4s;
+        }
+
+        .progress-section.is-visible .timeline-row:not(.second-row)> :nth-child(4) {
+            opacity: 1;
+            transition-delay: 0.6s;
+        }
+
+        .progress-section.is-visible .timeline-row:not(.second-row)> :nth-child(5) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.7s;
+        }
+
+        .progress-section.is-visible .timeline-row:not(.second-row)> :nth-child(6) {
+            opacity: 1;
+            transition-delay: 0.9s;
+        }
+
+        .progress-section.is-visible .timeline-row:not(.second-row)> :nth-child(7) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 1.0s;
+        }
+
+        .progress-section.is-visible .second-row> :nth-child(1) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 1.3s;
+        }
+
+        .progress-section.is-visible .second-row> :nth-child(2) {
+            opacity: 1;
+            transition-delay: 1.5s;
+        }
+
+        .progress-section.is-visible .second-row> :nth-child(3) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 1.6s;
+        }
+
+        .progress-section.is-visible .second-row> :nth-child(4) {
+            opacity: 1;
+            transition-delay: 1.8s;
+        }
+
+        .progress-section.is-visible .second-row> :nth-child(5) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 1.9s;
+        }
+
+        /* 4. Notice Section */
+        .notice-container {
+            background-color: #121212;
+            border: 1px solid #1c1c1c;
+            border-radius: 0;
+            padding: 40px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .notice-group {
+            margin-bottom: 30px;
+        }
+
+        .notice-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .notice-group h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .notice-group ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .notice-group li {
+            font-size: 13px;
+            color: #888888;
+            line-height: 1.8;
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 12px;
+            word-break: keep-all;
+        }
+
+        .notice-group li::before {
+            content: '-';
+            position: absolute;
+            left: 0;
+            color: #ff453a;
+        }
+
+        /* 5. Email Guide Section */
+        .envelope-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.01);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-container:hover {
+            transform: translateY(-4px);
+        }
+
+        .envelope-box {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            /* 16:9 ratio */
+            box-sizing: border-box;
+        }
+
+        .envelope-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .envelope-info {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .info-to {
+            align-self: flex-start;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .info-to .label {
+            font-size: 14px;
+            color: #888888;
+        }
+
+        .info-to .value {
+            font-size: 16px;
+            color: #ffffff !important;
+            text-decoration: none !important;
+        }
+
+        /* 브라우저 자동 감지로 생성되는 이메일 링크 스타일 제거 및 클릭 방지 */
+        .info-to .value a,
+        .info-to a,
+        .info-from .value a,
+        .info-from a {
+            color: inherit !important;
+            text-decoration: none !important;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .info-from {
+            align-self: flex-end;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-from .label {
+            font-size: 14px;
+            color: #888888;
+        }
+
+        .info-from .value {
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .info-click {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+        }
+
+        .click-me {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff453a;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+                text-shadow: 0 0 8px rgba(255, 69, 58, 0.6);
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+        }
+
+        .guide-paper-container {
+            margin-top: 45px;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            display: none;
+            /* JS toggles active class */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .guide-paper-container.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .guide-paper {
+            position: relative;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.01);
+            box-sizing: border-box;
+            padding: 80px 60px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #aaaaaa;
+        }
+
+        .paper-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .paper-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            text-align: left;
+        }
+
+        .paper-section {
+            width: 100%;
+        }
+
+        .paper-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .paper-line {
+            width: 100%;
+            height: 40px;
+            line-height: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 14px;
+            color: #888888;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
+        }
+
+        .paper-line.empty {
+            height: 40px;
+        }
+
+        .guide-footer-caption {
+            font-size: 13px;
+            color: #888888;
+            text-align: center;
+            margin-top: 35px;
+            font-family: 'Pretendard', sans-serif;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        /* 6. Giant Logo Section */
+        .giant-logo-section {
+            background-color: #0b0b0b;
+            padding: 80px 0 60px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .giant-logo-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 40px;
+            box-sizing: border-box;
+            opacity: 0.85;
+            transition: transform 0.8s ease;
+        }
+
+        .giant-logo-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* 다크 푸터 */
+        .footer {
+            background-color: #0b0b0b;
+            border-top: 1px solid #1c1c1c;
+            padding: 30px 0;
+            width: 100%;
+            max-width: none;
+            display: block;
+            margin: 0;
+        }
+
+        .footer-inner {
+            align-items: flex-start;
+        }
+
+        .footer-left .footer-brand {
+            color: #ffffff;
+        }
+
+        .footer-center {
+            color: #555555;
+        }
+
+        .footer-right .instagram-link {
+            color: #777777;
+            border-bottom: 1px solid #333333;
+        }
+
+        .footer-right .instagram-link:hover {
+            color: #ff453a;
+            border-color: #ff453a;
+        }
+
+        /* ==========================================================================
+           Scroll Fade-in Animation
+           ========================================================================== */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.215, 0.610, 0.355, 1), transform 1s cubic-bezier(0.215, 0.610, 0.355, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           Copy Feedback Toast
+           ========================================================================== */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+        }
+
+        .toast {
+            background-color: #ff453a;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(255, 69, 58, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(20px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           Interactive Custom Cursor
+           ========================================================================== */
+        * {
+            cursor: none !important;
+        }
+
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background-color: #ff453a;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            will-change: left, top;
+        }
+
+        .custom-cursor.cursor-hover {
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255, 69, 58, 0.8);
+            box-shadow: 0 0 10px rgba(255, 69, 58, 0.4);
+        }
+
+        /* 복사 가능 텍스트 마우스 커서 호버 효과를 위한 안내 스타일 */
+        .copyable {
+            position: relative;
+        }
+
+        /* 반응형 레이아웃 */
+        @media (max-width: 950px) {
+            .timeline-row.second-row {
+                width: 100% !important;
+            }
+
+            .workspace-wrapper {
+                padding-top: 110px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .address-details {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .timeline-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .timeline-step {
+                width: 100%;
+            }
+
+            .timeline-connector {
+                display: none;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+                padding: 0 20px;
+            }
+
+            .footer-center {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="workspace-wrapper">
+        <!-- 헤더 -->
+        <header class="subpage-header">
+            <div class="header-inner">
+                <a href="home.html" class="logo-link">
+                    <img src="logo/logo_red.png" alt="ifree logo">
+                </a>
+                <div class="header-right">
+                    <div class="brand-slogan">
+                        <span>Design for the eye</span>
+                        <span>from concept to print</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. Contact Section -->
+        <section class="contact-section fade-in-section">
+            <div class="contact-section-inner">
+                <h2 class="section-title">Contact</h2>
+                <div class="info-row">
+                    <div class="info-item copyable" onclick="copyToClipboard('nmoda@naver.com', '이메일 주소')"
+                        title="클릭하여 복사">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path
+                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
+                        <span>nmoda@naver.com</span>
+                    </div>
+                    <div class="info-item copyable" onclick="copyToClipboard('0507-1320-9851', '전화번호')" title="클릭하여 복사">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path
+                                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.01-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                        </svg>
+                        <span>0507-1320-9851</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Address Section -->
+        <section class="contact-section fade-in-section">
+            <div class="contact-section-inner">
+                <h2 class="section-title">Address</h2>
+                <div class="map-wrapper">
+                    <img src="contact/map_black.png" alt="Office Map" class="map-img">
+                </div>
+                <div class="address-details">
+                    <div class="address-col copyable"
+                        onclick="copyToClipboard('서울특별시 금천구 가산동 60-15 삼성리더스타워 901호 (도로명: 서울 금천구 벚꽃로 278)', '회사 주소')"
+                        title="클릭하여 복사">
+                        <h4>Office Location</h4>
+                        <p>서울특별시 금천구 가산동 60-15 삼성리더스타워 901호</p>
+                        <p style="color: #666666; font-size: 12px; margin-top: 4px;">도로명: 서울 금천구 벚꽃로 278</p>
+                    </div>
+                    <div class="address-col">
+                        <h4>Business Hours & Break Time</h4>
+                        <p>Mon(월) - Fri(금) 10:00AM - 06:00PM</p>
+                        <p>12:30PM - 13:30PM</p>
+                        <p style="color: #666666; font-size: 12px; margin-top: 4px;">* 주말 및 공휴일: 휴무</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Progress Section -->
+        <section class="contact-section progress-section fade-in-section">
+            <div class="contact-section-inner">
+                <h2 class="section-title">Progress</h2>
+                <div class="progress-timeline">
+                    <!-- Row 1 -->
+                    <div class="timeline-row">
+                        <div class="timeline-step">
+                            <span class="step-num">step01</span>
+                            <div class="step-dot-wrapper">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h4>견적요청</h4>
+                            </div>
+                        </div>
+
+                        <div class="timeline-connector">
+                            <div class="connector-line"></div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="step-num">step02</span>
+                            <div class="step-dot-wrapper">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h4>유선상담 혹은<br>방문미팅</h4>
+                            </div>
+                        </div>
+
+                        <div class="timeline-connector">
+                            <div class="connector-line"></div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="step-num">step03</span>
+                            <div class="step-dot-wrapper">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h4>디자인 시안 제작</h4>
+                            </div>
+                        </div>
+
+                        <div class="timeline-connector">
+                            <div class="connector-line"></div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="step-num">step04</span>
+                            <div class="step-dot-wrapper">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h4>내용 검토 및 수정</h4>
+                                <p style="color: #888888; font-size: 11px;">(피드백 후 수정)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="timeline-row second-row">
+                        <div class="timeline-step">
+                            <span class="step-num">step05</span>
+                            <div class="step-dot-wrapper">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h4>인쇄 진행 시 디자인에 어울리는 재질, 후가공 상담</h4>
+                            </div>
+                        </div>
+
+                        <div class="timeline-connector">
+                            <div class="connector-line"></div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="step-num">step06</span>
+                            <div class="step-dot-wrapper">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h4>최종확정</h4>
+                                <p style="color: #888888; font-size: 11px;">인쇄 진행</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-connector">
+                            <div class="connector-line"></div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="step-num">step07</span>
+                            <div class="step-dot-wrapper">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h4>인쇄물 발송 및 최종디자인 발송(pdf)</h4>
+                                <p style="color: #888888; font-size: 11px;">(*원본파일 별도 견적)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-caption">
+                    * 프로젝트에 따라 프로세스는 상이할 수 있습니다.
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Email Guide Section -->
+        <section class="contact-section fade-in-section">
+            <div class="contact-section-inner">
+                <h2 class="section-title">Email Guide</h2>
+                <!-- 1번 이미지: 편지봉투 -->
+                <div class="envelope-container" id="envelope-trigger" title="클릭하여 이메일 가이드 열기">
+                    <div class="envelope-box">
+                        <svg class="envelope-svg" viewBox="0 0 800 450" preserveAspectRatio="none">
+                            <path d="M 10 10 L 790 10 L 790 440 L 10 440 Z" fill="none"
+                                stroke="rgba(255, 255, 255, 0.3)" stroke-width="1" stroke-dasharray="1 3"
+                                stroke-linecap="round" />
+                            <path d="M 10 10 L 400 280 L 790 10" fill="none" stroke="rgba(255, 255, 255, 0.3)"
+                                stroke-width="1" stroke-dasharray="1 3" stroke-linecap="round" />
+                        </svg>
+
+                        <div class="envelope-info">
+                            <div class="info-to" style="opacity: 0; pointer-events: none;">
+                                <span class="label">To.</span>
+                                <span class="value">anonymous</span>
+                            </div>
+                            <div class="info-click">
+                                <span class="click-me">click me!</span>
+                            </div>
+                            <div class="info-from">
+                                <span class="label">To.</span>
+                                <span class="value">nmoda@naver.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2번 이미지: 편지지 가이드 -->
+                <div class="guide-paper-container" id="guide-paper-container">
+                    <div class="guide-paper">
+                        <svg class="paper-svg" viewBox="0 0 800 900" preserveAspectRatio="none">
+                            <path d="M 10 10 L 680 10 L 790 120 L 790 890 L 10 890 Z" fill="none"
+                                stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+                            <path d="M 680 10 L 680 120 L 790 120" fill="none" stroke="rgba(255, 255, 255, 0.15)"
+                                stroke-width="1.5" />
+                        </svg>
+
+                        <div class="paper-content">
+                            <div class="paper-section">
+                                <h3>Name / Company Name &nbsp;&nbsp; 성함 / 기업명</h3>
+                                <div class="paper-line">안녕하세요! ABC F&B 대표 홍길동입니다.</div>
+                                <div class="paper-line empty"></div>
+                                <div class="paper-line empty"></div>
+                            </div>
+
+                            <div class="paper-section">
+                                <h3>Inquiry type &nbsp;&nbsp; 문의 유형</h3>
+                                <div class="paper-line">패키지 디자인 Package Design 작업 의뢰를 드리려고 합니다.</div>
+                                <div class="paper-line empty"></div>
+                                <div class="paper-line empty"></div>
+                            </div>
+
+                            <div class="paper-section">
+                                <h3>Inquiry Details &nbsp;&nbsp; 상세 문의 내용</h3>
+                                <div class="paper-line">신규 밀키트 브랜드 런칭을 준비 중입니다.</div>
+                                <div class="paper-line">제품 패키지 디자인 및 상세페이지 제작 관련 견적을 문의드립니다.</div>
+                                <div class="paper-line">패키지는 상온 보관용 박스 형태를 고려하고 있으며,</div>
+                                <div class="paper-line">총 3종 제품으로 구성될 예정입니다.</div>
+                                <div class="paper-line">프로젝트 진행 가능 여부와 예상 일정, 견적 범위를 안내해 주시면 감사하겠습니다.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-footer-caption">
+                        * 아래 예시는 원활한 문의를 위한 참고용 양식이며, 자유롭게 작성해 주셔도 됩니다.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Notice Section -->
+        <section class="contact-section fade-in-section">
+            <div class="contact-section-inner">
+                <h2 class="section-title">Notice</h2>
+                <div class="notice-container">
+                    <div class="notice-group">
+                        <h4>Taking Orders 주문 접수 및 상담</h4>
+                        <ul>
+                            <li>이메일(nmoda@naver.com) 혹은 문의 게시판(Contact)을 통해 접수해 주시면 확인 후 연락 드립니다.</li>
+                            <li>전화 문의가 몰릴 경우 통화가 지연될 수 있으니, 문의 게시판을 적극 이용해 주시기 바랍니다.</li>
+                        </ul>
+                    </div>
+                    <div class="notice-group">
+                        <h4>Payment 결제</h4>
+                        <ul>
+                            <li>디자인 작업 시작 전 선불 결제를 원칙으로 하고 있습니다.</li>
+                            <li>세금계산서 발행 및 현금영수증 발행 가능합니다.</li>
+                        </ul>
+                    </div>
+                    <div class="notice-group">
+                        <h4>Design Work 디자인 작업</h4>
+                        <ul>
+                            <li>기본 디자인 시안 제공 후 수정은 총 3회 가능하며, 추가 수정 시 별도 비용이 발생합니다.</li>
+                            <li>최종 시안 승인 후 인쇄가 진행되며, 인쇄 진행 이후에는 오탈자 등으로 인한 재출력이 불가능합니다.</li>
+                        </ul>
+                    </div>
+                    <div class="notice-group">
+                        <h4>Review and Revise 시안 확인 및 수정</h4>
+                        <ul>
+                            <li>인쇄 오류 및 시안 오탈자에 대하여 재인쇄를 하지 않습니다.</li>
+                            <li>디렉터가 최종 확인 후 고객 확인 요청을 하므로 오탈자 확인에 신중해 주시기 바랍니다.</li>
+                        </ul>
+                    </div>
+                    <div class="notice-group">
+                        <h4>Printing in Progress 인쇄 제작</h4>
+                        <ul>
+                            <li>인쇄 작업은 시안 확정 후 2~3일 소요됩니다 (특수 가공 및 후가공 제외).</li>
+                            <li>인쇄 진행 중에는 취소가 불가능하므로 시안 확정 단계에서 꼼꼼히 확인해 주시기 바랍니다.</li>
+                            <li>모니터 색상(RGB)과 실제 인쇄 색상(CMYK)은 차이가 있을 수 있으며, 이는 반품 사유가 되지 않습니다.</li>
+                            <li>자체 제작 가이드 준수 부탁드리며 작업선에 맞춰서 데이터 접수해 주시기 바랍니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Giant Logo Section -->
+        <section class="giant-logo-section fade-in-section">
+            <div class="giant-logo-wrapper">
+                <img src="logo/logo motion_white.gif" alt="ifree giant logo">
+            </div>
+        </section>
+
+        <!-- 다크 푸터 -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <span class="footer-brand">Design for the eye</span>
+                </div>
+                <div class="footer-center">
+                    <p>(주)아이프리디자인 Address_ 서울특별시 금천구 가산동 60-15 삼성리더스타워</p>
+                    <p>Owner_Kim Seung dae Business licence_ 688-32-00738</p>
+                    <p>Online business licence_ 2019-서울금천-0863 | 개인정보관리책임자_ 아이프리디자인 (nmoda@naver.com)</p>
+                    <p class="copyright">COPYRIGHT (C) (주)아이프리디자인 CO.LTD ALL RIGHT RESERVED</p>
+                </div>
+                <div class="footer-right">
+                    <a href="https://www.instagram.com/ifree_design" target="_blank"
+                        class="instagram-link">@ifree_design</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 복사 완료 안내 토스트 컨테이너 -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- 빨간색 점 커스텀 커서 엘리먼트 -->
+    <div class="custom-cursor"></div>
+
+    <script>
+        // 1. 빨간 점 마우스 커서 트래킹 및 호버 효과
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // 대화형 요소들에 마우스 호버 시 커서 크기 확장
+        function initCursorHover() {
+            const clickables = document.querySelectorAll('a, button, input, select, textarea, .copyable, .envelope-container');
+            clickables.forEach(elem => {
+                elem.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+                elem.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+            });
+        }
+        initCursorHover();
+
+        // 2. 클립보드 복사 기능 및 토스트 팝업
+        function copyToClipboard(text, label) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`${label} 복사되었습니다.`);
+            }).catch(err => {
+                console.error('복사 실패: ', err);
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = message;
+            container.appendChild(toast);
+
+            // 리플로우 트리거
+            toast.offsetHeight;
+
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 2000);
+        }
+
+        // 3. 이메일 가이드 편지봉투 및 편지지 인터랙션
+        const envelopeTrigger = document.getElementById('envelope-trigger');
+        const guidePaperContainer = document.getElementById('guide-paper-container');
+
+        if (envelopeTrigger && guidePaperContainer) {
+            envelopeTrigger.addEventListener('click', () => {
+                // 종이가 펴지는 소리 재생 (Mixkit SFX)
+                const paperSound = new Audio('https://assets.mixkit.co/active_storage/sfx/1492/1492-200.wav');
+                paperSound.volume = 0.4;
+                paperSound.play().catch(e => console.log('Audio playback blocked/failed:', e));
+
+                // 토글 활성화
+                guidePaperContainer.classList.toggle('active');
+
+                // 커서 호버 다시 매핑 (새로운 clickable 요소 대응)
+                initCursorHover();
+
+                // 부드러운 스크롤 이동
+                if (guidePaperContainer.classList.contains('active')) {
+                    setTimeout(() => {
+                        guidePaperContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 300);
+                }
+            });
+        }
+
+        // 4. IntersectionObserver를 활용한 스크롤 페이드인 인터랙션 (Progress 순차 효과 포함)
+        const fadeSections = document.querySelectorAll('.fade-in-section');
+        const observerOptions = {
+            root: null,
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // 한 번 활성화된 영역은 성능 최적화를 위해 관찰 취소
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeSections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>

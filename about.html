@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ifree design</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Bowlby+One&family=Poiret+One&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Pretendard Web Font -->
+    <link rel="stylesheet" href="./Pretendard-1.3.9 (1)/web/static/pretendard.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==========================================================================
+           About Us 전용 다크 테마 커스텀 스타일 (레퍼런스 이미지 100% 반영)
+           ========================================================================== */
+        body {
+            background-color: #0b0b0b;
+            /* 완전히 어두운 챠콜 블랙 */
+            color: #ffffff;
+            /* 기존 미세 격자 패턴 유지하되 어둡게 조정 */
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 0),
+                radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 0);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+        }
+
+        .workspace-wrapper {
+            padding: 0;
+            width: 100%;
+            display: block;
+        }
+
+        /* 헤더 영역 */
+        .subpage-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: calc(100vw - 100%);
+            padding: 30px 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(11, 11, 11, 0.8), transparent);
+            backdrop-filter: blur(5px);
+        }
+
+        .header-inner,
+        .footer-inner {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .header-inner {
+            align-items: center;
+        }
+
+        .logo-link img {
+            height: 30px;
+            width: auto;
+        }
+
+        .contact-btn {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .contact-btn:hover {
+            color: #ff453a;
+        }
+
+        .contact-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ff453a;
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-btn:hover::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        /* 1.jpg 배경 섹션 (히어로 & Four dots) */
+        .hero-bg-section {
+            position: relative;
+            width: 100%;
+            background-image: url('about us/1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding-top: 180px;
+            padding-bottom: 120px;
+        }
+
+        /* 80% 블랙 오버레이 마스크 */
+        .hero-bg-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 11, 11, 0.8);
+            z-index: 1;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* 히어로 타이틀 */
+        .hero-title-group {
+            margin-bottom: 120px;
+        }
+
+        .hero-title-group h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+        }
+
+        .hero-title-group h1 span {
+            display: block;
+        }
+
+        .hero-title-group p {
+            font-size: 15px;
+            font-weight: 400;
+            color: #aaaaaa;
+            letter-spacing: -0.2px;
+            line-height: 1.6;
+        }
+
+        /* Four dots, One direction 섹션 */
+        .four-dots-intro {
+            max-width: 600px;
+            margin-top: 60px;
+        }
+
+        .four-dots-intro h2 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .four-dots-intro p {
+            font-size: 14px;
+            color: #888888;
+            line-height: 1.8;
+            word-break: keep-all;
+        }
+
+        /* 2. 네 개의 시선 섹션 */
+        .identity-section {
+            background-color: #0b0b0b;
+            padding: 140px 0;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .identity-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .identity-left h2 {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.7;
+            color: #ffffff;
+            word-break: keep-all;
+        }
+
+        /* 중앙 빨간색 심볼 조각 렌더링 */
+        .identity-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 58px;
+            padding-top: 10px;
+        }
+
+        .symbol-wrapper {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .symbol-img {
+            width: auto;
+            object-fit: contain;
+        }
+
+        .symbol-img.symbol-i {
+            height: 62px;
+        }
+
+        .symbol-img.symbol-f {
+            height: 80px;
+        }
+
+        .symbol-img.symbol-e {
+            height: 48px;
+        }
+
+        /* 우측 디테일 설명 텍스트 */
+        .identity-right {
+            display: flex;
+            flex-direction: column;
+            gap: 58px;
+            /* 중앙 심볼 간격과 눈높이 매칭 */
+        }
+
+        .info-block {
+            min-height: 80px;
+        }
+
+        .info-block h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-block h3 span.en {
+            color: #ffffff;
+        }
+
+        .info-block h3 span.ko {
+            color: #888888;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .info-block p {
+            font-size: 13px;
+            color: #888888;
+            line-height: 1.7;
+            word-break: keep-all;
+        }
+
+        /* 3. 2.jpg 배경 섹션 (What We Do) */
+        .what-we-do-section {
+            position: relative;
+            width: 100%;
+            background-image: url('about us/2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 140px 0;
+        }
+
+        /* 80% 블랙 오버레이 마스크 */
+        .what-we-do-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 11, 11, 0.8);
+            z-index: 1;
+        }
+
+        .wwd-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .wwd-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 60px;
+        }
+
+        /* 8개 원형 그리드 배치 */
+        .circle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 100px;
+            width: 100%;
+        }
+
+        .circle-item {
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background-color: rgba(11, 11, 11, 0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        .circle-item:hover {
+            border-color: #ff453a;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 69, 58, 0.15);
+            background-color: rgba(255, 69, 58, 0.02);
+        }
+
+        .circle-item .en {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .circle-item .ko {
+            font-size: 11px;
+            color: #888888;
+        }
+
+        .circle-item:hover .en {
+            color: #ff453a;
+        }
+
+        .circle-item:hover .ko {
+            color: #ff453a;
+        }
+
+        .wwd-outro {
+            max-width: 600px;
+        }
+
+        .wwd-outro p {
+            font-size: 15px;
+            color: #ffffff;
+            line-height: 1.8;
+            word-break: keep-all;
+        }
+
+        /* 4. 거대한 logo_white.png 영역 */
+        .giant-logo-section {
+            background-color: #0b0b0b;
+            padding: 100px 0 60px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .giant-logo-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 40px;
+            box-sizing: border-box;
+            opacity: 0.85;
+            /* 기획안의 뚜렷한 흰색 대비 구현 */
+            transition: transform 0.8s ease;
+        }
+
+        .giant-logo-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* 다크 푸터 */
+        .footer {
+            background-color: #0b0b0b;
+            border-top: 1px solid #1c1c1c;
+            padding: 30px 0;
+            width: 100%;
+            max-width: none;
+            display: block;
+            margin: 0;
+        }
+
+        .footer-inner {
+            align-items: flex-start;
+        }
+
+        .footer-left .footer-brand {
+            color: #ffffff;
+        }
+
+        .footer-center {
+            color: #555555;
+        }
+
+        .footer-right .instagram-link {
+            color: #777777;
+            border-bottom: 1px solid #333333;
+        }
+
+        .footer-right .instagram-link:hover {
+            color: #ff453a;
+            border-color: #ff453a;
+        }
+
+        /* ==========================================================================
+           Scroll Fade-in Animation
+           ========================================================================== */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.215, 0.610, 0.355, 1), transform 1s cubic-bezier(0.215, 0.610, 0.355, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           반응형 레이아웃
+           ========================================================================== */
+        @media (max-width: 950px) {
+            .subpage-header {
+                padding: 20px 0;
+            }
+
+            .header-inner {
+                padding: 0 20px;
+            }
+
+            .identity-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .identity-center {
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 40px 0;
+                border-top: 1px solid #1c1c1c;
+                border-bottom: 1px solid #1c1c1c;
+                gap: 20px;
+            }
+
+            .symbol-wrapper {
+                height: auto;
+                width: auto;
+            }
+
+            .identity-right {
+                gap: 40px;
+            }
+
+            .circle-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .footer {
+                padding: 30px 0;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+                padding: 0 20px;
+            }
+
+            .footer-center {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title-group h1 {
+                font-size: 44px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="workspace-wrapper">
+        <!-- 헤더 -->
+        <header class="subpage-header">
+            <div class="header-inner">
+                <a href="home.html" class="logo-link">
+                    <img src="logo/logo_red.png" alt="ifree logo">
+                </a>
+                <a href="contact.html" class="contact-btn">contact</a>
+            </div>
+        </header>
+
+        <!-- 1.jpg 배경 섹션 (히어로 및 Four dots) -->
+        <section class="hero-bg-section">
+            <div class="hero-container">
+                <!-- 히어로 타이틀 -->
+                <div class="hero-title-group fade-in-section">
+                    <h1>
+                        <span>Design for the eye</span>
+                        <span>from concept to print</span>
+                    </h1>
+                    <p>디자인이 실제 결과물이 되기까지, ifree는 인쇄와 제작의 모든 과정을 연결합니다.</p>
+                </div>
+
+                <!-- Four dots, One direction -->
+                <div class="four-dots-intro fade-in-section">
+                    <h2>Four dots, One direction</h2>
+                    <p>ifree의 네 개의 dot은 디자인이 결과물이 되기까지의 과정을 의미합니다. 아이디어는 형태가 되고, 형태는 인쇄를 통해 오래 남는 경험이 됩니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 네 개의 시선 섹션 -->
+        <section class="identity-section">
+            <div class="identity-grid">
+                <!-- 좌측 타이틀 -->
+                <div class="identity-left fade-in-section">
+                    <h2>ifree의 로고는<br>네 개의 시선으로<br>이루어져 있습니다.</h2>
+                </div>
+
+                <!-- 중앙 빨간 조각 심볼 -->
+                <div class="identity-center fade-in-section">
+                    <div class="symbol-wrapper"><img src="logo/i.png" alt="i" class="symbol-img symbol-i"></div>
+                    <div class="symbol-wrapper"><img src="logo/f.png" alt="f" class="symbol-img symbol-f"></div>
+                    <div class="symbol-wrapper"><img src="logo/e.png" alt="e" class="symbol-img symbol-e"></div>
+                    <div class="symbol-wrapper"><img src="logo/e.png" alt="e" class="symbol-img symbol-e"></div>
+                </div>
+
+                <!-- 우측 텍스트 설명 -->
+                <div class="identity-right fade-in-section">
+                    <!-- Insight -->
+                    <div class="info-block">
+                        <h3>
+                            <span class="en">Insight</span>
+                            <span class="ko">이해하는 디자인</span>
+                        </h3>
+                        <p>우리는 디자인보다 먼저 목적과 흐름을 봅니다. 좋은 결과물은 이해에서 시작된다고 믿습니다.</p>
+                    </div>
+
+                    <!-- Freedom -->
+                    <div class="info-block">
+                        <h3>
+                            <span class="en">Freedom</span>
+                            <span class="ko">틀을 넘는 아이디어</span>
+                        </h3>
+                        <p>우리는 익숙한 방식에 머무르지 않고 작업에 필요한 방법론에 대해 탐구합니다.</p>
+                    </div>
+
+                    <!-- Eye -->
+                    <div class="info-block">
+                        <h3>
+                            <span class="en">Eye</span>
+                            <span class="ko">시선을 잡는 디테일</span>
+                        </h3>
+                        <p>아주 미세한 차이로 깊이를 더합니다. 레이아웃, 폰트, 군더더기 없는 완성도를 만듭니다.</p>
+                    </div>
+
+                    <!-- Endure -->
+                    <div class="info-block">
+                        <h3>
+                            <span class="en">Endure</span>
+                            <span class="ko">오래 남는 결과</span>
+                        </h3>
+                        <p>시간이 지나도 브랜드의 인상을 남기는 결과물, 그 지속성을 중요하게 생각합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. What We Do 섹션 (2.jpg 배경) -->
+        <section class="what-we-do-section">
+            <div class="wwd-container">
+                <h2 class="wwd-title fade-in-section">What we do</h2>
+
+                <!-- 8개 원형 그리드 -->
+                <div class="circle-grid fade-in-section">
+                    <!-- 1 -->
+                    <div class="circle-item">
+                        <span class="en">Poster</span>
+                        <span class="ko">포스터</span>
+                    </div>
+                    <!-- 2 -->
+                    <div class="circle-item">
+                        <span class="en">Flyer</span>
+                        <span class="ko">전단지</span>
+                    </div>
+                    <!-- 3 -->
+                    <div class="circle-item">
+                        <span class="en">Leaflet</span>
+                        <span class="ko">리플렛</span>
+                    </div>
+                    <!-- 4 -->
+                    <div class="circle-item">
+                        <span class="en">Catalog</span>
+                        <span class="ko">카탈로그</span>
+                    </div>
+                    <!-- 5 -->
+                    <div class="circle-item">
+                        <span class="en">Business Card</span>
+                        <span class="ko">명함</span>
+                    </div>
+                    <!-- 6 -->
+                    <div class="circle-item">
+                        <span class="en">Banner</span>
+                        <span class="ko">현수막</span>
+                    </div>
+                    <!-- 7 -->
+                    <div class="circle-item">
+                        <span class="en">Package</span>
+                        <span class="ko">패키지</span>
+                    </div>
+                    <!-- 8 -->
+                    <div class="circle-item">
+                        <span class="en">Logo</span>
+                        <span class="ko">로고</span>
+                    </div>
+                </div>
+
+                <div class="wwd-outro fade-in-section">
+                    <p>아이디어가 형태가 되고, 결과물이 브랜드의 인상이 되기까지.<br><strong>ifree는 그 과정을 함께 만듭니다.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 거대한 logo_white.png 영역 -->
+        <section class="giant-logo-section fade-in-section">
+            <div class="giant-logo-wrapper">
+                <img src="logo/logo motion_white.gif" alt="ifree giant logo">
+            </div>
+        </section>
+
+        <!-- 다크 푸터 -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <span class="footer-brand">Design for the eye</span>
+                </div>
+                <div class="footer-center">
+                    <p>(주)아이프리디자인 Address_ 서울특별시 금천구 가산동 60-15 삼성리더스타워</p>
+                    <p>Owner_Kim Seung dae Business licence_ 688-32-00738</p>
+                    <p>Online business licence_ 2019-서울금천-0863 | 개인정보관리책임자_ 아이프리디자인 (nmoda@naver.com)</p>
+                    <p class="copyright">COPYRIGHT (C) (주)아이프리디자인 CO.LTD ALL RIGHT RESERVED</p>
+                </div>
+                <div class="footer-right">
+                    <a href="https://www.instagram.com/ifree_design" target="_blank"
+                        class="instagram-link">@ifree_design</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 빨간색 점 커스텀 커서 엘리먼트 -->
+    <div class="custom-cursor"></div>
+    <script>
+        // 빨간 점 마우스 트래킹
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        //IntersectionObserver를 활용한 스크롤 페이드인 인터랙션
+        const fadeSections = document.querySelectorAll('.fade-in-section');
+        const observerOptions = {
+            root: null, // 브라우저 뷰포트 기준
+            threshold: 0.15, // 요소가 15% 이상 보일 때 작동
+            rootMargin: "0px 0px -50px 0px" // 뷰포트 하단보다 50px 위에서 미리 트리거
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // 한번 페이드인 된 후에는 감시 해제하여 성능 최적화
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeSections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>

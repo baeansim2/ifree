@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | ifree design</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Bowlby+One&family=Poiret+One&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Pretendard Web Font -->
+    <link rel="stylesheet" href="./Pretendard-1.3.9 (1)/web/static/pretendard.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==========================================================================
+           Portfolio Layout Styles (100% Mockup Match)
+           ========================================================================== */
+        
+        /* 메인 컨테이너 */
+        .subpage-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 60px 40px 80px 40px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* 1. 헤더 레이아웃 (좌측 영수증 메뉴 / 우측 Contact 링크) */
+        .portfolio-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 80px;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            width: 240px;
+        }
+
+        .logo-link img {
+            height: 28px;
+            width: auto;
+        }
+
+        /* 영수증 빌지 형태의 메뉴 리스트 (배경 제거) */
+        .receipt-menu {
+            width: 100%;
+        }
+
+        .receipt-menu-header {
+            border-bottom: 1.5px solid #111111;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+
+        .receipt-menu-label {
+            font-size: 14px;
+            text-transform: lowercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .receipt-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .receipt-menu-list li {
+            margin: 12px 0;
+        }
+
+        .receipt-menu-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: #222222;
+            border-bottom: 1px solid #e0dfdb;
+            padding-bottom: 6px;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .receipt-menu-list a .en {
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: lowercase;
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-origin: left center;
+        }
+
+        .receipt-menu-list a .ko {
+            font-size: 11px;
+            font-weight: 400;
+            color: #888888;
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-origin: right center;
+        }
+
+        /* 호버 및 액티브(Portfolio) 컬러 코디네이션 */
+        .receipt-menu-list a:hover,
+        .receipt-menu-list li.active a {
+            color: #ff453a;
+            border-color: #ff453a;
+        }
+
+        .receipt-menu-list a:hover .ko,
+        .receipt-menu-list li.active a .ko {
+            color: #ff453a;
+        }
+
+        .receipt-menu-list a:hover .en,
+        .receipt-menu-list a:hover .ko {
+            transform: scale(1.04);
+        }
+
+        .receipt-menu-list li.active a .en,
+        .receipt-menu-list li.active a .ko {
+            font-weight: 600;
+        }
+
+        .header-right {
+            padding-top: 2px;
+        }
+
+        .brand-slogan {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111111;
+            text-align: right;
+            line-height: 1.35;
+            letter-spacing: 0px;
+        }
+
+        .brand-slogan span {
+            display: block;
+        }
+
+        .brand-slogan span:last-child {
+            opacity: 0.5;
+        }
+
+        /* 2. 카테고리 타이틀 섹션 (영문/한글이 점선 위로 배치) */
+        .category-title-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 80px;
+            margin-bottom: 24px;
+        }
+
+        .category-title-section:first-of-type {
+            margin-top: 20px;
+        }
+
+        .category-text-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 2px;
+        }
+
+        .category-eng {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111111;
+            text-transform: capitalize;
+            letter-spacing: 0px;
+            line-height: 1.0;
+        }
+
+        .category-kor {
+            font-size: 11px;
+            font-weight: 500;
+            color: #888888;
+            letter-spacing: 0px;
+            line-height: 1.0;
+        }
+
+        /* 수평 원형 점선 (영수증 절취선 스타일) */
+        .category-dot-line {
+            width: 100%;
+            height: 4px;
+            background-image: radial-gradient(circle, #111111 1.5px, transparent 1.5px);
+            background-size: 10px 100%;
+            background-repeat: repeat-x;
+        }
+
+        /* 3. 포트폴리오 3열 그리드 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+            margin-bottom: 80px;
+        }
+
+        .portfolio-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 카드 이미지 및 라운드 코너 제거 */
+        .card-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1440 / 1702;
+            overflow: hidden;
+            background-color: #fbfbfa;
+            border: 1px solid #e0dfdb;
+            margin-bottom: 12px;
+            border-radius: 0 !important; /* 이미지 라운드 완전히 제거 */
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0 !important;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-card:hover .card-img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        /* 메타데이터 영역 (제목 좌측 진하게, 년도 우측 연하게) */
+        .card-info {
+            width: 100%;
+        }
+
+        .card-metadata {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            letter-spacing: 0px;
+        }
+
+        .card-title {
+            color: #111111;
+            font-weight: 700; /* 진한 글씨 */
+        }
+
+        .card-year {
+            color: #888888; /* 연한 글씨 */
+            font-weight: 400;
+            font-size: 11px;
+        }
+
+        /* ==========================================================================
+           Scroll Fade-in Animation (Staggered)
+           ========================================================================== */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.215, 0.610, 0.355, 1), transform 0.8s cubic-bezier(0.215, 0.610, 0.355, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 그리드 내 카드 카드별 시간차 페이드인 적용 */
+        .portfolio-grid .portfolio-card:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+        
+        .portfolio-grid .portfolio-card:nth-child(2) {
+            transition-delay: 0.25s;
+        }
+        
+        .portfolio-grid .portfolio-card:nth-child(3) {
+            transition-delay: 0.4s;
+        }
+
+        /* 푸터 스타일 */
+        .footer {
+            width: 100%;
+            border-top: 1px solid #e0dfdb;
+            padding-top: 30px;
+            margin-top: 60px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .footer-left .footer-brand {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111111;
+            line-height: 1.0;
+        }
+
+        .footer-center {
+            font-size: 10px;
+            color: #777777;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .footer-center p {
+            margin: 0 0 4px 0;
+        }
+
+        .footer-center .copyright {
+            color: #aaaaaa;
+            margin-top: 4px;
+        }
+
+        .footer-right .instagram-link {
+            font-size: 12px;
+            color: #555555;
+            text-decoration: none;
+            border-bottom: 1px solid #555555;
+            padding-bottom: 2px;
+            display: inline-block;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .footer-right .instagram-link:hover {
+            color: #ff453a;
+            border-color: #ff453a;
+        }
+
+        /* ==========================================================================
+           반응형 모바일 미디어 쿼리
+           ========================================================================== */
+        @media (max-width: 900px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .subpage-container {
+                padding: 40px 20px;
+            }
+
+            .portfolio-header {
+                flex-direction: column;
+                gap: 30px;
+                margin-bottom: 50px;
+                align-items: center;
+                text-align: center;
+            }
+
+            .header-left {
+                width: 100%;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .header-right {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .category-title-section {
+                margin-top: 50px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .footer-center {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="subpage-container">
+        <!-- 헤더 (좌측 메뉴, 우측 Contact) -->
+        <header class="portfolio-header">
+            <div class="header-left">
+                <a href="home.html" class="logo-link">
+                    <img src="logo/logo_red.png" alt="ifree logo">
+                </a>
+                <div class="receipt-menu">
+                    <div class="receipt-menu-header">
+                        <span class="receipt-menu-label">menu</span>
+                    </div>
+                    <ul class="receipt-menu-list">
+                        <li class="active">
+                            <a href="portfolio.html">
+                                <span class="en">portfolio</span>
+                                <span class="ko">포트폴리오</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="about.html">
+                                <span class="en">about us</span>
+                                <span class="ko">회사 소개</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html">
+                                <span class="en">Contact</span>
+                                <span class="ko">문의 안내</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="brand-slogan">
+                    <span>Design for the eye</span>
+                    <span>from concept to print</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 포트폴리오 리스트 (알파벳 순 정렬) -->
+
+        <!-- 1. Banner -->
+        <div class="category-title-section fade-in-section">
+            <div class="category-text-row">
+                <h2 class="category-eng">Banner</h2>
+                <h2 class="category-kor">배너</h2>
+            </div>
+            <div class="category-dot-line"></div>
+        </div>
+        <div class="portfolio-grid fade-in-section">
+            <!-- Banner 1 -->
+            <a href="detail.html?id=banner-1" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/banner/mockup/2024_1.jpg" alt="필라테스 홍보 배너">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">필라테스 홍보 배너</span>
+                        <span class="card-year">2024.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Banner 2 -->
+            <a href="detail.html?id=banner-2" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/banner/mockup/2024_3.jpg" alt="노모어피자 홍보 배너">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">노모어피자 홍보 배너</span>
+                        <span class="card-year">2024.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Banner 3 -->
+            <a href="detail.html?id=banner-3" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/banner/mockup/2023_2.jpg" alt="화장품 홍보 배너">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">화장품 홍보 배너</span>
+                        <span class="card-year">2023.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 2. Business Card -->
+        <div class="category-title-section fade-in-section">
+            <div class="category-text-row">
+                <h2 class="category-eng">Business Card</h2>
+                <h2 class="category-kor">명함</h2>
+            </div>
+            <div class="category-dot-line"></div>
+        </div>
+        <div class="portfolio-grid fade-in-section">
+            <!-- Business Card 1 -->
+            <a href="detail.html?id=businesscard-1" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/business card/mockup/2026_11.jpg" alt="세로형 명함">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">세로형 명함</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Business Card 2 -->
+            <a href="detail.html?id=businesscard-2" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/business card/mockup/2026_222.jpg" alt="가로형 로고 명함">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">가로형 로고 명함</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Business Card 3 -->
+            <a href="detail.html?id=businesscard-3" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/business card/mockup/2025_122.jpg" alt="일러스트 명함">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">일러스트 명함</span>
+                        <span class="card-year">2025.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 3. Catalog -->
+        <div class="category-title-section fade-in-section">
+            <div class="category-text-row">
+                <h2 class="category-eng">Catalog</h2>
+                <h2 class="category-kor">카탈로그</h2>
+            </div>
+            <div class="category-dot-line"></div>
+        </div>
+        <div class="portfolio-grid fade-in-section">
+            <!-- Catalog 1 -->
+            <a href="detail.html?id=catalog-1" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/catalog/mockup/2026_1.jpg" alt="식품 제품 소개서 카탈로그">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">식품 제품 소개서 카탈로그</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Catalog 2 -->
+            <a href="detail.html?id=catalog-2" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/catalog/mockup/2026_2.jpg" alt="제조 현장 성과 교류회 카탈로그">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">제조 현장 성과 교류회 카탈로그</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Catalog 3 -->
+            <a href="detail.html?id=catalog-3" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/catalog/mockup/2026_3.jpg" alt="제조 현장 성과 교류회 카탈로그 2">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">제조 현장 성과 교류회 카탈로그 2</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 4. Flyer -->
+        <div class="category-title-section fade-in-section">
+            <div class="category-text-row">
+                <h2 class="category-eng">Flyer</h2>
+                <h2 class="category-kor">전단지</h2>
+            </div>
+            <div class="category-dot-line"></div>
+        </div>
+        <div class="portfolio-grid fade-in-section">
+            <!-- Flyer 1 -->
+            <a href="detail.html?id=flyer-1" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/flyer/mockup/2026_1.jpg" alt="골드벅 바버샵 전단지">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">골드벅 바버샵 전단지</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Flyer 2 -->
+            <a href="detail.html?id=flyer-2" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/flyer/mockup/2025_2.jpg" alt="iT SLOCK 전단지">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">iT SLOCK 전단지</span>
+                        <span class="card-year">2025.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Flyer 3 -->
+            <a href="detail.html?id=flyer-3" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/flyer/mockup/2023_2.jpg" alt="AR centre 전단지">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">AR centre 전단지</span>
+                        <span class="card-year">2023.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 5. Leaflet -->
+        <div class="category-title-section fade-in-section">
+            <div class="category-text-row">
+                <h2 class="category-eng">Leaflet</h2>
+                <h2 class="category-kor">리플렛</h2>
+            </div>
+            <div class="category-dot-line"></div>
+        </div>
+        <div class="portfolio-grid fade-in-section">
+            <!-- Leaflet 1 -->
+            <a href="detail.html?id=leaflet-1" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/leaflet/mockup/2025_2.jpg" alt="메뉴 리플릿">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">메뉴 리플릿</span>
+                        <span class="card-year">2025.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Leaflet 2 -->
+            <a href="detail.html?id=leaflet-2" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/leaflet/mockup/2025_1.jpg" alt="미용실 안내 리플릿">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">미용실 안내 리플릿</span>
+                        <span class="card-year">2025.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Leaflet 3 -->
+            <a href="detail.html?id=leaflet-3" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/leaflet/mockup/2024_1.jpg" alt="메뉴 리플릿">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">메뉴 리플릿</span>
+                        <span class="card-year">2024.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 6. Package -->
+        <div class="category-title-section fade-in-section">
+            <div class="category-text-row">
+                <h2 class="category-eng">Package</h2>
+                <h2 class="category-kor">패키지</h2>
+            </div>
+            <div class="category-dot-line"></div>
+        </div>
+        <div class="portfolio-grid fade-in-section">
+            <!-- Package 1 -->
+            <a href="detail.html?id=package-1" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/package/mockup/2026_1.png" alt="택배 유통 박스 패키지">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">택배 유통 박스 패키지</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Package 2 -->
+            <a href="detail.html?id=package-2" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/package/mockup/2026_2.png" alt="냉동 식재료 비닐 패키지1">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">냉동 식재료 비닐 패키지1</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Package 3 -->
+            <a href="detail.html?id=package-3" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/package/mockup/2025_2.png" alt="냉동 식재료 비닐 패키지2">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">냉동 식재료 비닐 패키지2</span>
+                        <span class="card-year">2025.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 7. Poster -->
+        <div class="category-title-section fade-in-section">
+            <div class="category-text-row">
+                <h2 class="category-eng">Poster</h2>
+                <h2 class="category-kor">포스터</h2>
+            </div>
+            <div class="category-dot-line"></div>
+        </div>
+        <div class="portfolio-grid fade-in-section">
+            <!-- Poster 1 -->
+            <a href="detail.html?id=poster-1" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/poster/mockup/2026_1.jpg" alt="노모어 피자 포스터">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">노모어 피자 포스터</span>
+                        <span class="card-year">2026.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Poster 2 -->
+            <a href="detail.html?id=poster-2" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/poster/mockup/2025_1.jpg" alt="롯데백화점 부산본점X북메카 포스터">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">롯데백화점 부산본점X북메카 포스터</span>
+                        <span class="card-year">2025.</span>
+                    </div>
+                </div>
+            </a>
+            <!-- Poster 3 -->
+            <a href="detail.html?id=poster-3" class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="work/poster/mockup/2025_2.jpg" alt="제 5회 그린 리모델링 챌린지 전단지">
+                </div>
+                <div class="card-info">
+                    <div class="card-metadata">
+                        <span class="card-title">제 5회 그린 리모델링 챌린지 전단지</span>
+                        <span class="card-year">2025.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 하단 푸터 -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <span class="footer-brand">Design for the eye</span>
+                </div>
+                <div class="footer-center">
+                    <p>(주)아이프리디자인 Address_ 서울특별시 금천구 가산동 60-15 삼성리더스타워</p>
+                    <p>Owner_Kim Seung dae Business licence_ 688-32-00738</p>
+                    <p>Online business licence_ 2019-서울금천-0863 | 개인정보관리책임자_ 아이프리디자인 (nmoda@naver.com)</p>
+                    <p class="copyright">COPYRIGHT (C) (주)아이프리디자인 CO.LTD ALL RIGHT RESERVED</p>
+                </div>
+                <div class="footer-right">
+                    <a href="https://www.instagram.com/ifree_design" target="_blank"
+                        class="instagram-link">@ifree_design</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 빨간색 점 커스텀 커서 엘리먼트 -->
+    <div class="custom-cursor"></div>
+    
+    <script>
+        // 빨간 점 마우스 트래킹
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // IntersectionObserver를 활용한 스크롤 페이드인 인터랙션 (시간차 staggered 적용)
+        const fadeSections = document.querySelectorAll('.fade-in-section');
+        const observerOptions = {
+            root: null, // 브라우저 뷰포트 기준
+            threshold: 0.1, // 요소가 10% 이상 보일 때 작동
+            rootMargin: "0px 0px -40px 0px" // 뷰포트 하단보다 40px 위에서 미리 트리거
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // 한번 페이드인 된 후에는 감시 해제하여 성능 최적화
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeSections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>

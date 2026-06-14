@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ifree design | 아이프리디자인 자사몰</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Bowlby+One&family=Poiret+One&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Pretendard Web Font -->
+    <link rel="stylesheet" href="./Pretendard-1.3.9 (1)/web/static/pretendard.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="workspace-wrapper">
+        <div class="printer-container">
+            <!-- 프린터 본체 이미지 (printer_logox-01.png로 대체) -->
+            <img src="home/printer_logox-01.png" alt="ifree Printer Body" class="printer-body">
+
+            <!-- 프린터 전면 로고 (logo motion_red.gif) -->
+            <img src="logo/logo motion_red.gif" alt="ifree Logo Motion" class="printer-logo">
+
+            <!-- 디스플레이 바 (브랜드 문구 Marquee 효과) -->
+            <div class="display-bar">
+                <div class="marquee-text">ifree의 로고는 네 개의 눈으로 이루어져 있습니다. 클라이언트를 바라보는 눈, 아이디어를 품는 눈, 디자인을 완성하는 눈, 그리고 시간이
+                    지나도 남는 눈. 우리는 네 방향으로 동시에 봅니다.</div>
+            </div>
+
+            <!-- 영수증(빌지) 출력 영역 (paper.png 배경) -->
+            <div class="receipt-paper">
+                <div class="receipt-content">
+                    <div class="receipt-header">
+                        <span class="receipt-label">menu</span>
+                    </div>
+                    <hr class="receipt-line">
+
+                    <ul class="receipt-menu-list">
+                        <li>
+                            <a href="portfolio.html">
+                                <span class="en">portfolio</span>
+                                <span class="ko">포트폴리오</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="about.html">
+                                <span class="en">about us</span>
+                                <span class="ko">회사 소개</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html">
+                                <span class="en">Contact</span>
+                                <span class="ko">문의 안내</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <hr class="receipt-line">
+
+                    <div class="receipt-slogan">
+                        <h3>Design for the eye</h3>
+                        <p>from concept to print</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 하단 푸터 (Footer) -->
+        <footer class="footer">
+            <div class="footer-left">
+                <span class="footer-brand">Design for the eye</span>
+            </div>
+            <div class="footer-center">
+                <p>(주)아이프리디자인 Address_ 서울특별시 금천구 가산동 60-15 삼성리더스타워</p>
+                <p>Owner_Kim Seung dae Business licence_ 688-32-00738</p>
+                <p>Online business licence_ 2019-서울금천-0863 | 개인정보관리책임자_ 아이프리디자인 (nmoda@naver.com)</p>
+                <p class="copyright">COPYRIGHT (C) (주)아이프리디자인 CO.LTD ALL RIGHT RESERVED</p>
+            </div>
+            <div class="footer-right">
+                <a href="https://www.instagram.com/ifree_design" target="_blank"
+                    class="instagram-link">@ifree_design</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 빨간색 점 커스텀 커서 엘리먼트 -->
+    <div class="custom-cursor"></div>
+    <script>
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+
+</html>
